@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naeem Electronics – Appliances & Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .bg-gradient-electric-full{   
+      background: linear-gradient(90deg, #0b318392, #214c906f);
+      
+      
+    }
+    .bg-gradient-electric{
+        background: linear-gradient(90deg, #0b3183fd, #214c90);
+    }
+    .hover\:shadow-electric:hover {
+      box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- HEADER -->
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <h1 class="text-2xl font-bold text-[#0b3183fd]">Naeem Electronics</h1>
+    <nav class="space-x-6 hidden md:block text-[#0b3183fd]">
+      <a href="#home" class="hover:text-white">Home</a>
+      <a href="#products" class="hover:text-white">Products</a>
+      <a href="#services" class="hover:text-white">Services</a>
+      <a href="#contact" class="hover:text-white">Contact</a>
+    </nav>
+    <button id="cartButton" class="relative bg-[#0b3183fd] text-white px-4 py-2 rounded hover:bg-blue-700">
+      Cart
+      <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full px-2 py-0.5">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class=" text-white text-center bg-cover" style="background-image: url('heroBg.jpg');">
+  <div class="bg-gradient-electric-full text-center py-56 bg-cover h-full w-full">
+    <h2 class="text-4xl md:text-6xl font-bold mb-4">Premium Electronics for Modern Living</h2>
+  <p class="max-w-2xl mx-auto mb-6 text-lg">
+    Shop high-quality appliances and get professional installation & maintenance services.
+  </p>
+  <a href="#products" class="bg-[#e39b15] text-white px-6 py-3 rounded font-semibold hover:bg-[#d89a14]">Shop Now</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="py-16 max-w-7xl mx-auto px-4">
+  <h3 class="text-3xl font-bold text-center mb-12">Featured Products</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Product Cards -->
+    <div class="bg-white shadow rounded p-4 text-center">
+      <img src="https://via.placeholder.com/300x200?text=Ceiling+Fan" alt="Ceiling Fan" class="mx-auto mb-4 rounded">
+      <h4 class="font-semibold mb-2">Ceiling Fan with LED</h4>
+      <p class="text-sm text-gray-600 mb-2">Energy-efficient ceiling fan with LED</p>
+      <p class="font-bold text-white mb-2">Rs. 4,999</p>
+      <button onclick="addToCart('Ceiling Fan with LED',4999)" class="bg-gradient-electric text-white px-4 py-2 rounded hover:shadow-electric">Add to Cart</button>
+    </div>
+
+    <div class="bg-white shadow rounded p-4 text-center">
+      <img src="https://via.placeholder.com/300x200?text=LED+Bulb" alt="LED Bulb" class="mx-auto mb-4 rounded">
+      <h4 class="font-semibold mb-2">Smart LED Bulb 12W</h4>
+      <p class="text-sm text-gray-600 mb-2">Wi-Fi enabled smart bulb</p>
+      <p class="font-bold text-white mb-2">Rs. 299</p>
+      <button onclick="addToCart('Smart LED Bulb',299)" class="bg-gradient-electric text-white px-4 py-2 rounded hover:shadow-electric">Add to Cart</button>
+    </div>
+
+    <div class="bg-white shadow rounded p-4 text-center">
+      <img src="https://via.placeholder.com/300x200?text=Juicer+Machine" alt="Juicer Machine" class="mx-auto mb-4 rounded">
+      <h4 class="font-semibold mb-2">Professional Juicer</h4>
+      <p class="text-sm text-gray-600 mb-2">High-power juicer stainless steel</p>
+      <p class="font-bold text-white mb-2">Rs. 8,999</p>
+      <button onclick="addToCart('Professional Juicer',8999)" class="bg-gradient-electric text-white px-4 py-2 rounded hover:shadow-electric">Add to Cart</button>
+    </div>
+
+    <div class="bg-white shadow rounded p-4 text-center">
+      <img src="https://via.placeholder.com/300x200?text=Emergency+Light" alt="Emergency Light" class="mx-auto mb-4 rounded">
+      <h4 class="font-semibold mb-2">Portable Emergency Light</h4>
+      <p class="text-sm text-gray-600 mb-2">Long-lasting LED emergency light</p>
+      <p class="font-bold text-white mb-2">Rs. 1,299</p>
+      <button onclick="addToCart('Portable Emergency Light',1299)" class="bg-gradient-electric text-white px-4 py-2 rounded hover:shadow-electric">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-16 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-4">
+    <h3 class="text-3xl font-bold text-center mb-12">Our Services</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+      <div class="bg-white p-6 rounded shadow hover:shadow-lg">
+        <h4 class="font-semibold text-xl mb-2">Electrical Installation</h4>
+        <p class="text-gray-600">Certified electricians for home & business installations.</p>
+      </div>
+      <div class="bg-white p-6 rounded shadow hover:shadow-lg">
+        <h4 class="font-semibold text-xl mb-2">Repair & Maintenance</h4>
+        <p class="text-gray-600">Quick and reliable repair services for all appliances.</p>
+      </div>
+      <div class="bg-white p-6 rounded shadow hover:shadow-lg">
+        <h4 class="font-semibold text-xl mb-2">Consultation</h4>
+        <p class="text-gray-600">Expert advice on electrical solutions and energy efficiency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-16 text-center">
+  <h3 class="text-3xl font-bold mb-4">Ready to Get Started?</h3>
+  <p class="text-gray-600 mb-6">Call us at +92 300 1234567 or email info@naeemelectronics.com</p>
+  <a href="tel:+923001234567" class="bg-gradient-electric text-white px-6 py-3 rounded hover:shadow-electric">Call Now</a>
+</section>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="fixed top-0 right-0 w-80 bg-white shadow-lg h-full transform translate-x-full transition-transform duration-300 z-50 p-4 flex flex-col">
+  <h4 class="text-xl font-bold mb-4">Your Cart</h4>
+  <ul id="cartItems" class="flex-1 overflow-y-auto mb-4 space-y-2"></ul>
+  <p class="font-semibold mb-4">Total: Rs. <span id="cartTotal">0</span></p>
+  <button onclick="checkout()" class="bg-gradient-electric text-white px-4 py-2 rounded hover:shadow-electric">Checkout</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 text-center py-6 mt-10">
+  <p>&copy; 2024 Naeem Electronics. All rights reserved.</p>
+</footer>
+
+<script>
+  const cartButton = document.getElementById('cartButton');
+  const cartSidebar = document.getElementById('cartSidebar');
+  const cartItemsEl = document.getElementById('cartItems');
+  const cartTotalEl = document.getElementById('cartTotal');
+  const cartCountEl = document.getElementById('cartCount');
+
+  let cart = [];
+
+  cartButton.addEventListener('click', () => {
+    cartSidebar.classList.toggle('translate-x-full');
+  });
+
+  function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+  }
+
+  function updateCart() {
+    cartItemsEl.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      const li = document.createElement('li');
+      li.className = 'flex justify-between items-center border-b pb-1';
+      li.innerHTML = `
+        <span>${item.name}</span>
+        <span>Rs. ${item.price}</span>
+        <button class="text-red-500 text-sm" onclick="removeFromCart(${index})">x</button>
+      `;
+      cartItemsEl.appendChild(li);
+    });
+    cartTotalEl.textContent = total;
+    cartCountEl.textContent = cart.length;
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+
+  function checkout() {
+    alert('Thank you for your purchase!');
+    cart = [];
+    updateCart();
+    cartSidebar.classList.add('translate-x-full');
+  }
+</script>
+
+</body>
+</html>
