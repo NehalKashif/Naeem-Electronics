@@ -8,8 +8,6 @@
   <style>
     .bg-gradient-electric-full{   
       background: linear-gradient(90deg, #0b318392, #214c906f);
-      
-      
     }
     .bg-gradient-electric{
         background: linear-gradient(90deg, #0b3183fd, #214c90);
@@ -26,12 +24,12 @@
   <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
     <h1 class="text-2xl font-bold text-[#0b3183fd]">Naeem Electronics</h1>
     <nav class="space-x-6 hidden md:block text-[#0b3183fd]">
-      <a href="#home" class="hover:text-white">Home</a>
-      <a href="#products" class="hover:text-white">Products</a>
-      <a href="#services" class="hover:text-white">Services</a>
-      <a href="#contact" class="hover:text-white">Contact</a>
+      <a href="#home" class="hover:text-[#e39b15]">Home</a>
+      <a href="#products" class="hover:text-[#e39b15]">Products</a>
+      <a href="#services" class="hover:text-[#e39b15]">Services</a>
+      <a href="#contact" class="hover:text-[#e39b15]">Contact</a>
     </nav>
-    <button id="cartButton" class="relative bg-[#0b3183fd] text-white px-4 py-2 rounded hover:bg-blue-700">
+    <button id="cartButton" class="relative bg-[#0b3183fd] text-white px-4 py-2 rounded hover:bg-[#e39b15]">
       Cart
       <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full px-2 py-0.5">0</span>
     </button>
@@ -42,10 +40,10 @@
 <section id="home" class=" text-white text-center bg-cover" style="background-image: url('heroBg.jpg');">
   <div class="bg-gradient-electric-full text-center py-56 bg-cover h-full w-full">
     <h2 class="text-4xl md:text-6xl font-bold mb-4">Premium Electronics for Modern Living</h2>
-  <p class="max-w-2xl mx-auto mb-6 text-lg">
-    Shop high-quality appliances and get professional installation & maintenance services.
-  </p>
-  <a href="#products" class="bg-[#e39b15] text-white px-6 py-3 rounded font-semibold hover:bg-[#d89a14]">Shop Now</a>
+    <p class="max-w-2xl mx-auto mb-6 text-lg">
+      Shop high-quality appliances and get professional installation & maintenance services.
+    </p>
+    <a href="#products" class="bg-[#e39b15] text-white px-6 py-3 rounded font-semibold hover:bg-[#d89a14]">Shop Now</a>
   </div>
 </section>
 
@@ -53,7 +51,7 @@
 <section id="products" class="py-16 max-w-7xl mx-auto px-4">
   <h3 class="text-3xl font-bold text-center mb-12">Featured Products</h3>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-    <!-- Product Cards -->
+   
     <div class="bg-white shadow rounded p-4 text-center">
       <img src="https://via.placeholder.com/300x200?text=Ceiling+Fan" alt="Ceiling Fan" class="mx-auto mb-4 rounded">
       <h4 class="font-semibold mb-2">Ceiling Fan with LED</h4>
@@ -118,7 +116,10 @@
 
 <!-- CART SIDEBAR -->
 <div id="cartSidebar" class="fixed top-0 right-0 w-80 bg-white shadow-lg h-full transform translate-x-full transition-transform duration-300 z-50 p-4 flex flex-col">
-  <h4 class="text-xl font-bold mb-4">Your Cart</h4>
+  <div class="flex justify-between items-center mb-4">
+    <h4 class="text-xl font-bold">Your Cart</h4>
+    <button id="closeCart" class="text-gray-500 hover:text-red-500 text-2xl leading-none">&times;</button>
+  </div>
   <ul id="cartItems" class="flex-1 overflow-y-auto mb-4 space-y-2"></ul>
   <p class="font-semibold mb-4">Total: Rs. <span id="cartTotal">0</span></p>
   <button onclick="checkout()" class="bg-gradient-electric text-white px-4 py-2 rounded hover:shadow-electric">Checkout</button>
@@ -135,11 +136,17 @@
   const cartItemsEl = document.getElementById('cartItems');
   const cartTotalEl = document.getElementById('cartTotal');
   const cartCountEl = document.getElementById('cartCount');
+  const closeCartBtn = document.getElementById('closeCart'); // New close button
 
   let cart = [];
 
   cartButton.addEventListener('click', () => {
     cartSidebar.classList.toggle('translate-x-full');
+  });
+
+  // Close cart button event
+  closeCartBtn.addEventListener('click', () => {
+    cartSidebar.classList.add('translate-x-full');
   });
 
   function addToCart(name, price) {
